@@ -60,3 +60,5 @@ Homestead.yaml
 
 ##### Configuración local de IA (no es parte del proyecto) #####
 /.opencode/
+/opencode.json
+/opencode.jsonc
