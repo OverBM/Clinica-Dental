@@ -1,0 +1,56 @@
+##### Laravel 12 - dependencias y runtime #####
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+
+##### Entorno - NUNCA subir secretos #####
+.env
+.env.backup
+.env.production
+.env.local
+/auth.json
+
+##### Logs #####
+*.log
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+
+##### IDEs y editores #####
+.DS_Store
+Thumbs.db
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+.phpactor.json
+.phpunit.result.cache
+
+##### Laravel extras #####
+Homestead.json
+Homestead.yaml
+
+##### Proyecto - archivos generados #####
+/database/database.sqlite
+/database/database.sqlite-journal
+/bootstrap/cache/*.php
+!/bootstrap/cache/packages.php
+!/bootstrap/cache/services.php
+
+##### Builds pesados que se regeneran #####
+/public/build/assets/*
+!/public/build/manifest.json
+
+##### Archivos temporales ####~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.temp

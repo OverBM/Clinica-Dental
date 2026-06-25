@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --vidrio-orto: rgba(255, 255, 255, 0.72);
+    --vidrio-orto-borde: rgba(255, 255, 255, 0.4);
+    --color-on-surface-variant: #43474f;
+    --color-surface-container-low: #f2f4f6;
+    --color-surface-container-lowest: #ffffff;
+    --color-primary: #001d44;
+    --color-outline: #737780;
+}
+
+@layer base {
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f7f9fb;
+        color: #191c1e;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Manrope', sans-serif;
+    }
+}
+
+@layer components {
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+    }
+    .btn-micro {
+        transition: transform 0.1s ease;
+    }
+    .btn-micro:active {
+        transform: scale(0.95);
+    }
+
+    /* Iconos SVG inline (Material Symbols) */
+    .icono-svg {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        vertical-align: middle;
+        line-height: 0;
+    }
+    .icono-svg svg {
+        width: 1em;
+        height: 1em;
+        flex-shrink: 0;
+    }
+
+    /* Visor ortodóncico Maestro3D */
+    .envoltorio-visor-orto {
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        background: var(--vidrio-orto);
+        border: 1px solid var(--vidrio-orto-borde);
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+
+    .visor-orto-cabecera {
+        margin-bottom: 0.75rem;
+    }
+
+    .visor-orto-titulo {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-weight: 800;
+        color: var(--color-primary);
+        font-size: 1.25rem;
+        line-height: 1.2;
+    }
+
+    .visor-orto-subtitulo {
+        margin: 0.25rem 0 0;
+        font-size: 0.85rem;
+        color: var(--color-on-surface-variant);
+    }
+
+    .visor-orto-marco {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        max-height: 520px;
+        min-height: 360px;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        background: #000;
+    }
+
+    .visor-orto-iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+    }
+}
+
+@media (max-width: 1023px) {
+    .visor-orto-marco {
+        aspect-ratio: 4 / 3;
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 639px) {
+    .visor-orto-marco {
+        min-height: 320px;
+    }
+}
+
+@layer components {
+    /* Odontograma SVG */
+    .odontograma-contenedor {
+        background: var(--color-surface-container-lowest);
+        border: 1px solid rgba(0, 50, 107, 0.08);
+        border-radius: 0.75rem;
+        padding: 1rem;
+    }
+
+    .odontograma-titulo {
+        margin: 0 0 0.25rem;
+        font-family: 'Manrope', sans-serif;
+        font-weight: 800;
+        color: var(--color-primary);
+        font-size: 1rem;
+    }
+
+    .odontograma-subtitulo {
+        margin: 0 0 0.75rem;
+        font-size: 0.8rem;
+        color: var(--color-on-surface-variant);
+    }
+
+    .odontograma-contenedor {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        background: var(--color-surface-container-lowest);
+        border: 1px solid rgba(0, 50, 107, 0.08);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        box-sizing: border-box;
+    }
+
+    .odontograma-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-width: 600px;
+    }
+
+    .odontograma-svg .diente {
+        cursor: pointer;
+        color: #e0e3e5;
+        transition: color 0.15s ease, transform 0.15s ease;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    .odontograma-svg .diente:hover,
+    .odontograma-svg .diente:focus {
+        color: #001d44;
+        outline: none;
+    }
+
+    .odontograma-svg .diente:hover rect,
+    .odontograma-svg .diente:hover path,
+    .odontograma-svg .diente:focus rect,
+    .odontograma-svg .diente:focus path {
+        stroke-width: 2;
+    }
+
+    .odontograma-svg .diente.activo {
+        color: #008080;
+    }
+
+    .odontograma-svg .diente.activo rect,
+    .odontograma-svg .diente.activo path {
+        stroke: #008080;
+        stroke-width: 2;
+    }
+}
