@@ -54,3 +54,9 @@ Homestead.yaml
 *.bak
 *.tmp
 *.temp
+
+##### Documentación local (no se sube al repo público) #####
+/openspec/
+
+##### Configuración local de IA (no es parte del proyecto) #####
+/.opencode/
